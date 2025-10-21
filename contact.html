@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Contact - Sarah's Store</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <button id="menu-toggle" aria-label="Open menu">&#9776;</button>
+        <h1 class="site-title">Contact</h1>
+
+        <!-- Account / avatar button -->
+        <button id="account-toggle" aria-label="Account" title="Account">
+            <span id="account-avatar" class="avatar">C</span>
+            <span id="account-label" class="visually-hidden">Sign in</span>
+        </button>
+
+        <button id="cart-toggle" aria-label="View cart">
+            <img id="cart-icon" src="img/basketicon.png" alt="Cart" style="width: 30px; height: 30px;" />
+            <span id="cart-count">0</span>
+        </button>
+    </header>
+    <div id="cart-dropdown" class="cart-dropdown">
+        <h3>Your Cart</h3>
+        <ul id="cart-items"></ul>
+        <div id="cart-empty">Your cart is empty.</div>
+    </div>
+    <nav id="side-menu" class="side-menu">
+        <button id="close-menu" aria-label="Close menu">&times;</button>
+        <a href="index.html" id="nav-store">Store</a>
+    <a href="clothing.html" id="nav-clothing">Clothing</a>
+    <a href="crafts.html?category=__crafts_group__" id="nav-crafts">Crafts</a>
+        <a href="contact.html" id="nav-contact">Contact</a>
+    </nav>
+
+    <!-- Account modal (sign in / create account / profile) -->
+    <div id="account-modal" class="modal" aria-hidden="true">
+        <div class="modal-content">
+            <button id="account-modal-close" class="modal-close" aria-label="Close">&times;</button>
+            <div id="auth-forms">
+                <div id="signin-form">
+                    <h3>Sign in</h3>
+                    <div class="form-row"><label for="signin-email">Email</label><input id="signin-email" type="email"></div>
+                    <div class="form-row"><label for="signin-password">Password</label><input id="signin-password" type="password"></div>
+                    <div class="form-actions">
+                        <button id="signin-btn">Sign in</button>
+                        <button id="show-signup" class="link-btn">Create account</button>
+                    </div>
+                    <div id="signin-error" class="form-error" aria-live="polite"></div>
+                </div>
+                <div id="signup-form" style="display:none">
+                    <h3>Create account</h3>
+                    <div class="form-row"><label for="signup-name">Name</label><input id="signup-name" type="text"></div>
+                    <div class="form-row"><label for="signup-email">Email</label><input id="signup-email" type="email"></div>
+                    <div class="form-row"><label for="signup-password">Password</label><input id="signup-password" type="password"></div>
+                    <div class="form-actions">
+                        <button id="signup-btn">Create account</button>
+                        <button id="show-signin" class="link-btn">Back to sign in</button>
+                    </div>
+                    <div id="signup-error" class="form-error" aria-live="polite"></div>
+                </div>
+            </div>
+            <div id="profile-view" style="display:none">
+                <h3>Profile</h3>
+                <p id="profile-name"></p>
+                <p id="profile-email"></p>
+                <div class="form-actions">
+                    <button id="signout-btn">Sign out</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div style="padding:40px 20px; text-align:center;">
+        <h2>Contact</h2>
+        <p>Contact us for inquiries, support, or feedback.</p>
+        <form style="max-width:400px;margin:0 auto;text-align:left;">
+            <label for="contact-name">Name:</label><br>
+            <input type="text" id="contact-name" name="contact-name" style="width:100%;margin-bottom:10px;"><br>
+            <label for="contact-email">Email:</label><br>
+            <input type="email" id="contact-email" name="contact-email" style="width:100%;margin-bottom:10px;"><br>
+            <label for="contact-message">Message:</label><br>
+            <textarea id="contact-message" name="contact-message" rows="4" style="width:100%;margin-bottom:10px;"></textarea><br>
+            <button type="submit">Send</button>
+        </form>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

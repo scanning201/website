@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Admin - Sarah's Store</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <button id="menu-toggle" aria-label="Open menu">&#9776;</button>
+        <h1 class="site-title">Admin</h1>
+        <button id="account-toggle" aria-label="Account" title="Account">
+            <span id="account-avatar" class="avatar">A</span>
+            <span id="account-label" class="visually-hidden">Sign in</span>
+        </button>
+    </header>
+
+    <main style="padding:24px; max-width:900px; margin:0 auto;">
+        <h2>Products</h2>
+        <div id="admin-message" style="color:#b68d40;margin-bottom:12px"></div>
+        <div class="admin-container">
+            <nav class="admin-side-menu">
+                <button class="adm-menu-btn active" data-panel="products-panel">Products</button>
+                    <button class="adm-menu-btn" id="admin-diagnostics" data-panel="diagnostics-panel">Diagnostics</button>
+                <button class="adm-menu-btn" data-panel="add-panel">Add / Edit</button>
+                <button class="adm-menu-btn" data-panel="categories-panel">Categories</button>
+            </nav>
+
+            <div class="admin-main-panels">
+                <section id="products-panel" class="admin-panel">
+                    <div id="product-list" class="admin-list" aria-live="polite"></div>
+                </section>
+
+                <section id="diagnostics-panel" class="admin-panel" style="display:none;">
+                    <h3 style="margin-top:0">Diagnostics</h3>
+                    <div id="diagnostics-output" style="white-space:pre-wrap; font-family:monospace; font-size:0.95rem; background:#fff; padding:10px; border:1px solid #eee; border-radius:6px; max-height:320px; overflow:auto;"></div>
+                </section>
+
+                <section id="add-panel" class="admin-panel" style="display:none;">
+                    <aside class="admin-form-panel">
+                        <h3 style="margin-top:0">Add / Edit Product</h3>
+                        <form id="product-form">
+                    <input id="prod-idx" type="hidden">
+                    <div class="form-row"><label>Name</label><input id="prod-name" required></div>
+                    <div class="form-row"><label>Price</label><input id="prod-price" required inputmode="decimal" placeholder="0.00"></div>
+                    <div class="form-row"><label>Category</label>
+                        <select id="prod-category">
+                            <option value="">(none)</option>
+                        </select>
+                    </div>
+                    <div class="form-row"><label>Target</label>
+                        <select id="prod-target">
+                            <option value="">(auto)</option>
+                            <option value="crafts">Crafts</option>
+                            <option value="clothing">Clothing</option>
+                        </select>
+                    </div>
+                    <div class="form-row"><label></label>
+                        <label style="font-weight:normal"><input type="checkbox" id="apply-target-to-category"> Apply target to this category</label>
+                    </div>
+                    <!-- product attribute inputs removed (colours, sizes, materials, styles) -->
+                    <div class="form-row"><label>Image</label>
+                        <input id="prod-img-file" type="file" accept="image/*">
+                        <button id="remove-img" type="button" style="margin-left:8px;">Remove image</button>
+                        <div id="prod-img-preview" style="margin-top:8px;"></div>
+                    </div>
+                    <div class="form-actions">
+                        <button id="save-prod">Save</button>
+                        <button id="clear-prod" type="button">Clear</button>
+                    </div>
+                        </form>
+                    </aside>
+                </section>
+
+                <section id="categories-panel" class="admin-panel" style="display:none;">
+                    <h3 style="margin-top:0">Manage Categories</h3>
+                    <div class="form-row">
+                        <input id="new-category" placeholder="New category name">
+                        <button id="add-category" type="button" style="margin-left:8px;">Add</button>
+                    </div>
+                    <div id="category-manager" style="margin-top:8px;"></div>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+    <script src="admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Crafts - Sarah's Store</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <button id="menu-toggle" aria-label="Open menu">&#9776;</button>
+        <h1 class="site-title">Crafts</h1>
+
+        <!-- Account / avatar button -->
+        <button id="account-toggle" aria-label="Account" title="Account">
+            <span id="account-avatar" class="avatar">C</span>
+            <span id="account-label" class="visually-hidden">Sign in</span>
+        </button>
+
+        <button id="cart-toggle" aria-label="View cart">
+            <img id="cart-icon" src="img/basketicon.png" alt="Cart" style="width: 30px; height: 30px;" />
+            <span id="cart-count">0</span>
+        </button>
+    </header>
+    <div id="cart-dropdown" class="cart-dropdown">
+        <h3>Your Cart</h3>
+        <ul id="cart-items"></ul>
+        <div id="cart-empty">Your cart is empty.</div>
+    </div>
+    <nav id="side-menu" class="side-menu">
+        <button id="close-menu" aria-label="Close menu">&times;</button>
+        <a href="index.html" id="nav-store">Store</a>
+        <a href="clothing.html" id="nav-clothing">Clothing</a>
+    <a href="crafts.html?category=__crafts_group__" id="nav-crafts">Crafts</a>
+        <a href="contact.html" id="nav-contact">Contact</a>
+    </nav>
+
+    <main style="padding:40px 20px; text-align:center;">
+        <h2>Crafts</h2>
+        <p>Browse pottery, trays, candle pots and other handmade items.</p>
+        <div class="dropdown-menus">
+            <div class="dropdown" id="sortDropdown">
+                <button class="dropdown-toggle" id="sortDropdownBtn">Sort By &#9662;</button>
+                <div class="dropdown-content side-dropdown right" id="sortDropdownContent">
+                    <details class="dropdown-group">
+                        <summary><strong>Price</strong> <span class="arrow">&#9654;</span></summary>
+                        <button class="sort-option" data-sort="price-asc">Low to High</button>
+                        <button class="sort-option" data-sort="price-desc">High to Low</button>
+                    </details>
+                    <details class="dropdown-group">
+                        <summary><strong>Name</strong> <span class="arrow">&#9654;</span></summary>
+                        <button class="sort-option" data-sort="name-asc">A-Z</button>
+                        <button class="sort-option" data-sort="name-desc">Z-A</button>
+                    </details>
+                    <details class="dropdown-group">
+                        <summary><strong>Newest</strong> <span class="arrow">&#9654;</span></summary>
+                        <button class="sort-option" data-sort="newest">Newest First</button>
+                        <button class="sort-option" data-sort="oldest">Oldest First</button>
+                    </details>
+                    <details class="dropdown-group">
+                        <summary><strong>Popularity</strong> <span class="arrow">&#9654;</span></summary>
+                        <button class="sort-option" data-sort="popular">Most Popular</button>
+                        <button class="sort-option" data-sort="least-popular">Least Popular</button>
+                    </details>
+                </div>
+            </div>
+        </div>
+        <div id="collection-content"></div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
